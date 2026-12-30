@@ -1,16 +1,40 @@
-# news_app_ui_setup_main2
+# News Cloud
 
-A new Flutter project.
+A Flutter news reader with headlines by category.
 
-## Getting Started
+![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- General headlines on the home screen
+- Seven categories: business, entertainment, technology, health, science, sports and weather
+- Each article shows its image, title and description
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## How it works
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+`NewsService` requests articles from [NewsAPI](https://newsapi.org) with Dio and converts them to `ServiceModel` objects. The home screen uses slivers, so the categories and articles scroll together.
+
+```text
+lib/
+├── Components/   article and category widgets, request handling
+├── Models/       article and category models
+├── Screens/      home and category pages
+└── Services/     NewsAPI client
+```
+
+## Getting started
+
+You need the Flutter SDK (Dart 3.4.3 or newer) and an Android or iOS device or emulator.
+
+```bash
+git clone https://github.com/alitoson123/News-app.git
+cd News-app
+flutter pub get
+flutter run
+```
+
+Get a free key from [newsapi.org](https://newsapi.org/register) and set it in `lib/Services/news_service.dart`.
+
+## Author
+
+**Ali Toson**, Flutter developer · [Portfolio](https://ali-toson.vercel.app) · [LinkedIn](https://www.linkedin.com/in/ali-toson/) · [GitHub](https://github.com/alitoson123)
